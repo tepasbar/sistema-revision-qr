@@ -858,7 +858,7 @@ const opcionesMateria = materiasParaActividad.map(materia => `
   
       const asistencia = datos.asistencia || {};
 
-      const calificacionFinal = datos.calificacionFinalTrimestre1;
+     const calificacionFinal = datos.calificacionFinalTrimestre;
 
 const calificacionFinalHtml = `
   <section style="
@@ -869,9 +869,11 @@ const calificacionFinalHtml = `
     text-align:center;
     border:1px solid #c6dafc;
   ">
-    <h2 style="margin-top:0;">
-      CALIFICACIÓN FINAL 1° TRIMESTRE
-    </h2>
+   <h2 style="margin-top:0;">
+  CALIFICACIÓN FINAL ${
+    localStorage.getItem("trimestreSeleccionadoQR") || "1"
+  }° TRIMESTRE
+</h2>
     <div style="font-size:32px;font-weight:bold;color:#1967d2;">
       ${
         calificacionFinal === null ||
