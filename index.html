@@ -1607,11 +1607,41 @@ function abrirPuntosExtra() {
       <option value="3">Trimestre 3</option>
     </select>
 
-    <button class="boton" onclick="consultarAlumnosPuntosExtra()">
-      Consultar alumnos
-    </button>
+    
+<button class="boton" onclick="consultarAlumnosPuntosExtra()">
+  Consultar alumnos
+</button>
 
-    <div id="peListaAlumnos"></div>
+<div id="peListaAlumnos"></div>
+
+<hr style="margin:20px 0;">
+
+<h3>Asignar puntos extra</h3>
+
+<label>Cantidad de puntos</label>
+<input
+  type="number"
+  id="peCantidad"
+  min="1"
+  step="1"
+  placeholder="Ejemplo: 2"
+  style="width:100%;padding:10px;margin:8px 0;"
+>
+
+<label>Motivo de los puntos</label>
+<textarea
+  id="peMotivo"
+  placeholder="Escribe el motivo de la asignación..."
+  style="width:100%;padding:10px;margin:8px 0;"
+></textarea>
+
+<button
+  class="boton"
+  id="peGuardar"
+  onclick="registrarPuntosExtra()"
+>
+  Registrar puntos extra
+</button>
   `;
 
   document.getElementById("peTurno")
