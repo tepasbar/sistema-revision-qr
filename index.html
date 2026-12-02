@@ -1310,6 +1310,10 @@ function abrirEvaluacionIntegral() {
 
     <h2>Evaluación integral</h2>
 
+    <button class="boton" onclick="abrirPuntosExtra()" style="margin:10px 0;">
+  🎯 Puntos extra
+</button>
+
     <p>Selecciona los datos del grupo que deseas evaluar.</p>
 
     <label>Turno</label>
@@ -1564,7 +1568,138 @@ function guardarFilaEvaluacion(indice) {
     alert(error.message);
   });
 }
- 
+
+      
+// ==========================================
+// PANTALLA DE PUNTOS EXTRA
+// ==========================================
+
+function abrirPuntosExtra() {
+  document.getElementById("resultado").innerHTML = `
+    <button class="boton-regresar" onclick="abrirEvaluacionIntegral()">
+      ← Regresar a evaluación integral
+    </button>
+
+    <h2>🎯 Registro de puntos extra</h2>
+    <p>Selecciona el grupo, materia y trimestre.</p>
+
+    <label>Turno</label>
+    <select id="peTurno" style="width:100%;padding:10px;margin:8px 0;">
+      <option value="">Selecciona turno</option>
+      <option value="MATUTINO">MATUTINO</option>
+      <option value="VESPERTINO">VESPERTINO</option>
+    </select>
+
+    <label>Grupo</label>
+    <select id="peGrupo" style="width:100%;padding:10px;margin:8px 0;">
+      <option value="">Primero selecciona turno</option>
+    </select>
+
+    <label>Materia</label>
+    <select id="peMateria" style="width:100%;padding:10px;margin:8px 0;">
+      <option value="">Selecciona grupo primero</option>
+    </select>
+
+    <label>Trimestre</label>
+    <select id="peTrimestre" style="width:100%;padding:10px;margin:8px 0;">
+      <option value="1">Trimestre 1</option>
+      <option value="2">Trimestre 2</option>
+      <option value="3">Trimestre 3</option>
+    </select>
+
+    <button class="boton" onclick="consultarAlumnosPuntosExtra()">
+      Consultar alumnos
+    </button>
+
+    <div id="peListaAlumnos"></div>
+  `;
+
+  document.getElementById("peTurno")
+    .addEventListener("change", cargarGruposPuntosExtra);
+
+  document.getElementById("peGrupo")
+    .addEventListener("change", cargarMateriasPuntosExtra);
+}
+
+      
+function cargarGruposPuntosExtra() {
+  const turno = document.getElementById("peTurno").value;
+  const grupoSelect = document.getElementById("peGrupo");
+  const materiaSelect = document.getElementById("peMateria");
+
+  grupoSelect.innerHTML = '<option value="">Cargando grupos...</option>';
+  materiaSelect.innerHTML = '<option value="">Selecciona grupo primero</option>';
+
+  if (!turno) {
+    grupoSelect.innerHTML = '<option value="">Selecciona turno primero</option>';
+    return;
+  }
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwD2VFs1QXroZ2vaquLJyP2thLeAkGOKP4lIoKY9xWeFlclRN4EL3p6RRbHztNAAKIxcQ/exec";
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      accion: "obtenerOpcionesCalificaciones",
+      turno: turno,
+      grupo: ""
+    })
+  })
+  .then(r => r.json())
+  .then(datos => {
+    if (!datos.success) throw new Error(datos.mensaje || "No se pudieron cargar los grupos.");
+
+    grupoSelect.innerHTML = '<option value="">Selecciona grupo</option>';
+
+    (datos.grupos || []).forEach(grupo => {
+      grupoSelect.innerHTML += `<option value="${grupo}">${grupo}</option>`;
+    });
+  })
+  .catch(error => {
+    grupoSelect.innerHTML = '<option value="">Error al cargar grupos</option>';
+    alert(error.message);
+  });
+}
+
+
+function cargarMateriasPuntosExtra() {
+  const turno = document.getElementById("peTurno").value;
+  const grupo = document.getElementById("peGrupo").value;
+  const materiaSelect = document.getElementById("peMateria");
+
+  materiaSelect.innerHTML = '<option value="">Cargando materias...</option>';
+
+  if (!grupo) {
+    materiaSelect.innerHTML = '<option value="">Selecciona grupo primero</option>';
+    return;
+  }
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwD2VFs1QXroZ2vaquLJyP2thLeAkGOKP4lIoKY9xWeFlclRN4EL3p6RRbHztNAAKIxcQ/exec";
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      accion: "obtenerOpcionesCalificaciones",
+      turno: turno,
+      grupo: grupo
+    })
+  })
+  .then(r => r.json())
+  .then(datos => {
+    if (!datos.success) throw new Error(datos.mensaje || "No se pudieron cargar las materias.");
+
+    materiaSelect.innerHTML = '<option value="">Selecciona materia</option>';
+
+    (datos.materias || []).forEach(materia => {
+      materiaSelect.innerHTML += `<option value="${materia}">${materia}</option>`;
+    });
+  })
+  .catch(error => {
+    materiaSelect.innerHTML = '<option value="">Error al cargar materias</option>';
+    alert(error.message);
+  });
+}
+
       
     </script>
   
