@@ -1769,6 +1769,79 @@ function consultarAlumnosPuntosExtra() {
 }
 
       
+function registrarPuntosExtra() {
+  const turno = document.getElementById("peTurno").value;
+  const grupo = document.getElementById("peGrupo").value;
+  const materia = document.getElementById("peMateria").value;
+  const trimestre = document.getElementById("peTrimestre").value;
+
+  const puntos = Number(document.getElementById("peCantidad").value);
+  const motivo = document.getElementById("peMotivo").value.trim();
+
+  const seleccionados = [
+    ...document.querySelectorAll(".peAlumnoSeleccionado:checked")
+  ].map(c => c.value);
+
+  if (seleccionados.length === 0) {
+    alert("Selecciona al menos un alumno.");
+    return;
+  }
+
+  if (!Number.isInteger(puntos) || puntos <= 0) {
+    alert("Los puntos deben ser un número entero mayor que cero.");
+    return;
+  }
+
+  if (!motivo) {
+    alert("Escribe el motivo de los puntos extra.");
+    return;
+  }
+
+  if (!confirm("¿Confirmas asignar " + puntos +
+      " puntos a " + seleccionados.length + " alumno(s)?")) {
+    return;
+  }
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwD2VFs1QXroZ2vaquLJyP2thLeAkGOKP4lIoKY9xWeFlclRN4EL3p6RRbHztNAAKIxcQ/exec";
+
+  const boton = document.getElementById("peGuardar");
+  boton.disabled = true;
+  boton.textContent = "Guardando...";
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      accion: "guardarPuntosExtra",
+      turno: turno,
+      grupo: grupo,
+      materia: materia,
+      trimestre: trimestre,
+      puntos: puntos,
+      motivo: motivo,
+      alumnoIds: seleccionados
+    })
+  })
+  .then(r => r.json())
+  .then(datos => {
+    if (!datos.success) {
+      throw new Error(datos.mensaje || "No se pudieron guardar los puntos.");
+    }
+
+    alert("¡Puntos registrados correctamente!\nAlumnos: " +
+      datos.alumnosRegistrados);
+
+    consultarAlumnosPuntosExtra();
+  })
+  .catch(error => {
+    alert(error.message);
+  })
+  .finally(() => {
+    boton.disabled = false;
+    boton.textContent = "Registrar puntos extra";
+  });
+}
+
+      
     </script>
   
   </body>
