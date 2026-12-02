@@ -1700,6 +1700,74 @@ function cargarMateriasPuntosExtra() {
   });
 }
 
+
+function consultarAlumnosPuntosExtra() {
+  const turno = document.getElementById("peTurno").value;
+  const grupo = document.getElementById("peGrupo").value;
+  const materia = document.getElementById("peMateria").value;
+  const trimestre = document.getElementById("peTrimestre").value;
+  const contenedor = document.getElementById("peListaAlumnos");
+
+  if (!turno || !grupo || !materia) {
+    alert("Selecciona turno, grupo y materia.");
+    return;
+  }
+
+  contenedor.innerHTML = '<p>Consultando alumnos...</p>';
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwD2VFs1QXroZ2vaquLJyP2thLeAkGOKP4lIoKY9xWeFlclRN4EL3p6RRbHztNAAKIxcQ/exec";
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      accion: "obtenerPuntosExtra",
+      turno: turno,
+      grupo: grupo,
+      materia: materia,
+      trimestre: trimestre
+    })
+  })
+  .then(r => r.json())
+  .then(datos => {
+    if (!datos.success) {
+      throw new Error(datos.mensaje || "No se pudieron consultar los alumnos.");
+    }
+
+    if (!datos.alumnos || datos.alumnos.length === 0) {
+      contenedor.innerHTML = "<p>No hay alumnos registrados en este grupo.</p>";
+      return;
+    }
+
+    let html = `
+      <h3>Alumnos de ${grupo}</h3>
+      <p><strong>Materia:</strong> ${materia} | <strong>Trimestre:</strong> ${trimestre}</p>
+      <p>Selecciona individualmente a quienes recibirán puntos.</p>
+    `;
+
+    datos.alumnos.forEach((alumno, i) => {
+      html += `
+        <div class="actividad" style="margin:8px 0;padding:12px;">
+          <label style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox"
+              class="peAlumnoSeleccionado"
+              value="${alumno.id}">
+            <span>
+              <strong>${alumno.nombre}</strong><br>
+              <small>ID: ${alumno.id}</small>
+            </span>
+          </label>
+          <p><strong>Puntos acumulados:</strong> ${alumno.puntosExtra}</p>
+        </div>
+      `;
+    });
+
+    contenedor.innerHTML = html;
+  })
+  .catch(error => {
+    contenedor.innerHTML = `<p class="error">${error.message}</p>`;
+  });
+}
+
       
     </script>
   
