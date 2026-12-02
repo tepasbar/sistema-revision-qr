@@ -197,7 +197,15 @@
 
 function cambiarTrimestre(trimestre) {
   localStorage.setItem("trimestreSeleccionadoQR", trimestre);
-  cargarActividades();
+
+  const parametros = new URLSearchParams(window.location.search);
+  const alumno = parametros.get("alumno");
+
+  if (alumno) {
+    consultarAvanceAlumno(alumno);
+  } else {
+    cargarActividades();
+  }
 }
       
      function cargarActividades() {
