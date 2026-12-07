@@ -893,7 +893,44 @@ const calificacionFinalHtml = `
     </div>
   </section>
 `;
-  
+
+      const puntosExtra = Array.isArray(datos.puntosExtra)
+  ? datos.puntosExtra
+  : [];
+
+const resumenPuntosExtra = puntosExtra.reduce((acumulado, registro) => {
+  const materia = String(registro.materia || "Sin materia");
+  acumulado[materia] = (acumulado[materia] || 0) +
+    (Number(registro.puntos) || 0);
+  return acumulado;
+}, {});
+
+const totalPuntosExtra = Object.values(resumenPuntosExtra)
+  .reduce((suma, puntos) => suma + puntos, 0);
+
+const puntosExtraHtml = `
+  <section style="
+    margin:20px 0;
+    padding:20px;
+    background:#e6f4ea;
+    border-radius:12px;
+    text-align:center;
+    border:1px solid #b7dfc2;
+  ">
+    <h2>🎯 Mis puntos extra</h2>
+    <div style="font-size:32px;font-weight:bold;color:#188038;">
+      +${totalPuntosExtra} puntos
+    </div>
+    ${
+      Object.entries(resumenPuntosExtra).length
+        ? Object.entries(resumenPuntosExtra).map(([materia, puntos]) =>
+            `<p><strong>${materia}:</strong> ${puntos} puntos</p>`
+          ).join("")
+        : "<p>Aún no tienes puntos extra registrados.</p>"
+    }
+  </section>
+`;
+      
       console.log("Respuesta completa:", datos);
   console.log("Asistencia recibida:", datos.asistencia);
   
@@ -982,7 +1019,7 @@ const calificacionFinalHtml = `
           <p><strong>Grupo:</strong> ${datos.alumno.grupo}</p>
 
           ${calificacionFinalHtml}
-  
+  ${puntosExtraHtml}
           <h2>📚 Mi avance académico</h2>
           <h3>Actividades revisadas: ${datos.porcentaje}%</h3>
   
