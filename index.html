@@ -1845,6 +1845,78 @@ function consultarAlumnosPuntosExtra() {
   });
 }
 
+      function consultarConcentradoPuntosExtra() {
+  const contenedor = document.getElementById("peConcentradoGeneral");
+
+  contenedor.innerHTML = "<p>Consultando concentrado...</p>";
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwD2VFs1QXroZ2vaquLJyP2thLeAkGOKP4lIoKY9xWeFlclRN4EL3p6RRbHztNAAKIxcQ/exec";
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      accion: "obtenerConcentradoPuntosExtra"
+    })
+  })
+  .then(r => r.json())
+  .then(datos => {
+    if (!datos.success) {
+      throw new Error("No se pudo obtener el concentrado.");
+    }
+
+    if (!datos.registros.length) {
+      contenedor.innerHTML = "<p>Aún no hay puntos extra registrados.</p>";
+      return;
+    }
+
+    let html = `
+      <h3>📊 Concentrado general de puntos extra</h3>
+
+      <p><strong>Alumnos con puntos:</strong> ${datos.totalAlumnos}</p>
+      <p><strong>Total de puntos otorgados:</strong> ${datos.totalPuntos}</p>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Grupo</th>
+              <th>Turno</th>
+              <th>Materia</th>
+              <th>Trimestre</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    datos.registros.forEach(r => {
+      html += `
+        <tr>
+          <td>${r.alumno}</td>
+          <td>${r.grupo}</td>
+          <td>${r.turno}</td>
+          <td>${r.materia}</td>
+          <td>${r.trimestre}</td>
+          <td><strong>${r.puntos}</strong></td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    contenedor.innerHTML = html;
+  })
+  .catch(error => {
+    contenedor.innerHTML =
+      `<p class="error">${error.message}</p>`;
+  });
+}
+
       
 function registrarPuntosExtra() {
   const turno = document.getElementById("peTurno").value;
