@@ -59,18 +59,30 @@
         color: #333;
       }
   
-      .actividad {
-        background: #f8f9fa;
-        border-left: 5px solid #1a73e8;
-        padding: 15px;
-        margin-bottom: 15px;
-        border-radius: 8px;
-      }
+    .actividad {
+  background: linear-gradient(135deg, #fffdf5, #f1f5ef);
+  border-left: 6px solid #17613d;
+  border-top: 1px solid #d4af37;
+  border-right: 1px solid #d4af37;
+  border-bottom: 1px solid #d4af37;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(18,60,43,0.10);
+}
+
+      .actividad:hover {
+  border-left-color: #a51f32;
+  box-shadow: 0 5px 14px rgba(18,60,43,0.18);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
   
       .actividad h3 {
-        margin-top: 0;
-        color: #1a73e8;
-      }
+  margin-top: 0;
+  color: #17613d;
+  font-weight: bold;
+}
   
       .actividad p {
         margin: 6px 0;
