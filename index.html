@@ -13,11 +13,13 @@
       }
   
       body {
-        font-family: Arial, sans-serif;
-        background: #f4f6f8;
-        margin: 0;
-        padding: 0;
-      }
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f7f4eb, #e8eee8);
+  margin: 0;
+  padding: 0;
+  color: #26352c;
+  overflow-x: hidden;
+}
   
       .contenedor {
         max-width: 900px;
@@ -26,12 +28,16 @@
       }
   
       .encabezado {
-        background: #1a73e8;
-        color: white;
-        padding: 25px;
-        border-radius: 15px 15px 0 0;
-        text-align: center;
-      }
+  background: linear-gradient(135deg, #123c2b, #1d593d, #123c2b);
+  color: #fffdf5;
+  padding: 30px 25px;
+  border-radius: 15px 15px 0 0;
+  text-align: center;
+  border-bottom: 4px solid #d4af37;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
   
       .encabezado h1 {
         margin: 0;
@@ -71,15 +77,24 @@
       }
   
       .boton {
-        background: #1a73e8;
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 16px;
-        margin-bottom: 20px;
-      }
+  background: linear-gradient(135deg, #17613d, #10452e);
+  color: #fff;
+  border: 1px solid #d4af37;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.boton:hover {
+  background: linear-gradient(135deg, #a51f32, #781525);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
   
   .boton-regresar {
     background: #6c757d;
@@ -95,11 +110,8 @@
   .boton:hover {
     ...
   }
-      
-      .boton:hover {
-        background: #1557b0;
-      }
   
+
       .cargando {
         text-align: center;
         padding: 30px;
@@ -112,16 +124,138 @@
         padding: 15px;
         border-radius: 8px;
       }
-  
+
+      /* LUCES NAVIDEÑAS */
+.luces-navidad {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 15px;
+  background: #123c2b;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 10px;
+}
+
+.luces-navidad span {
+  width: 11px;
+  height: 17px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: parpadeoNavidad 1.5s infinite alternate;
+}
+
+.luces-navidad span:nth-child(4n+1) {
+  background: #e53935;
+  box-shadow: 0 0 12px #e53935;
+}
+
+.luces-navidad span:nth-child(4n+2) {
+  background: #ffd700;
+  box-shadow: 0 0 12px #ffd700;
+  animation-delay: .4s;
+}
+
+.luces-navidad span:nth-child(4n+3) {
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffffff;
+  animation-delay: .8s;
+}
+
+.luces-navidad span:nth-child(4n) {
+  background: #35c875;
+  box-shadow: 0 0 12px #35c875;
+  animation-delay: 1s;
+}
+
+@keyframes parpadeoNavidad {
+  from {
+    opacity: .45;
+    transform: scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* NIEVE NAVIDEÑA ANIMADA */
+#nieveNavidad {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.copo-nieve {
+  position: absolute;
+  top: -30px;
+  color: #ffffff;
+  text-shadow: 0 0 5px #8ca9b8;
+  user-select: none;
+  animation: caerNieve linear infinite;
+}
+
+@keyframes caerNieve {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(45px, 105vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    display: none;
+  }
+}
+
+/* BOTONES NAVIDEÑOS DEL SISTEMA */
+.boton-qr,
+#botonEvaluacionIntegral {
+  background: linear-gradient(135deg, #17613d, #10452e);
+  color: #fffdf5;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.boton-qr:hover,
+#botonEvaluacionIntegral:hover {
+  background: linear-gradient(135deg, #a51f32, #781525);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+      
     </style>
   </head>
   
   <body>
+
+    <div id="nieveNavidad"></div>
   
     <div class="contenedor">
   
-      <div class="encabezado">
-        <h1>SISTEMA DE REVISIÓN QR</h1>
+     <div class="encabezado">
+
+    <div class="luces-navidad">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <h1>🎄 SISTEMA DE REVISIÓN QR 🎄</h1>
         <p>Consulta de actividades</p>
 
         <div style="margin: 15px 0; text-align: center;">
@@ -1990,6 +2124,29 @@ function registrarPuntosExtra() {
   });
 }
 
+      // GENERADOR DE NIEVE NAVIDEÑA
+(function crearNieveNavidad() {
+  const contenedor = document.getElementById("nieveNavidad");
+
+  if (!contenedor) return;
+
+  const cantidadCopos = 35;
+
+  for (let i = 0; i < cantidadCopos; i++) {
+    const copo = document.createElement("span");
+
+    copo.className = "copo-nieve";
+    copo.innerHTML = "❄";
+
+    copo.style.left = Math.random() * 100 + "%";
+    copo.style.fontSize = (10 + Math.random() * 15) + "px";
+    copo.style.opacity = 0.3 + Math.random() * 0.6;
+    copo.style.animationDuration = (7 + Math.random() * 12) + "s";
+    copo.style.animationDelay = (-Math.random() * 15) + "s";
+
+    contenedor.appendChild(copo);
+  }
+})();
       
     </script>
   
